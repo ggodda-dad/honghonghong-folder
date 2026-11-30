@@ -83,6 +83,15 @@
   .price { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.15; margin-top: 4px; }
   .price span { font-size: 22px; margin-left: 2px; }
   .half { font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .pick-btn {
+    margin-top: 16px; min-height: 48px; min-width: 44px; padding: 0 18px;
+    border: 2px solid var(--crust); border-radius: 12px;
+    background: var(--flour); color: var(--crust);
+    font-family: var(--sans); font-size: 17px; font-weight: 700; cursor: pointer;
+  }
+  .pick-btn:hover { background: var(--dough); }
+  .pick-result { margin-top: 10px; font-size: 17px; min-height: 1.7em; }
+  .pick-result strong { font-family: var(--serif); font-weight: 700; color: var(--crust); }
   .loaf { grid-area: loaf; margin: 0 -10px 0 0; align-self: end; }
   .loaf svg { display: block; width: 100%; height: auto; overflow: visible; }
   .loaf .glow { transform-origin: 150px 140px; animation: breathe 6s ease-in-out infinite; }
@@ -249,6 +258,8 @@
         <h2>통밀 깜빠뉴</h2>
         <p class="price">7,500<span>원</span></p>
         <p class="half">반 덩이 4,000원</p>
+        <button type="button" class="pick-btn" id="pick-btn">오늘 뭐 먹지?</button>
+        <p class="pick-result" id="pick-result" aria-live="polite"></p>
       </div>
 
       <figure class="loaf" aria-hidden="true">
@@ -466,6 +477,36 @@
 
     update();
     setInterval(update, 60000);
+  })();
+</script>
+<script>
+  (function () {
+    var BREADS = [
+      { name: "통밀 깜빠뉴", price: "7,500원 (반 덩이 4,000원)" },
+      { name: "호밀 무화과 빵", price: "6,500원" },
+      { name: "우유 식빵", price: "6,000원" },
+      { name: "올리브 치아바타", price: "4,500원" }
+    ];
+    var last = -1;
+    var btn = document.getElementById("pick-btn");
+    var out = document.getElementById("pick-result");
+
+    btn.addEventListener("click", function () {
+      // 처음에는 4가지 중에서, 그다음부터는 바로 전에 나온 빵을 뺀 3가지 중에서 고른다
+      var i;
+      if (last === -1) {
+        i = Math.floor(Math.random() * BREADS.length);
+      } else {
+        i = Math.floor(Math.random() * (BREADS.length - 1));
+        if (i >= last) i += 1;
+      }
+      last = i;
+      out.innerHTML = "";
+      var strong = document.createElement("strong");
+      strong.textContent = BREADS[i].name;
+      out.appendChild(strong);
+      out.appendChild(document.createTextNode(" " + BREADS[i].price));
+    });
   })();
 </script>
 </body>
