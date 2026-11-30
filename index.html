@@ -92,11 +92,19 @@
   .pick-btn:hover { background: var(--dough); }
   .pick-result { margin-top: 10px; font-size: 17px; min-height: 1.7em; }
   .pick-result strong { font-family: var(--serif); font-weight: 700; color: var(--crust); }
-  .loaf { grid-area: loaf; margin: 0 -10px 0 0; align-self: end; }
-  .loaf svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .loaf .glow { transform-origin: 150px 140px; animation: breathe 6s ease-in-out infinite; }
-  @keyframes breathe { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
-  @media (prefers-reduced-motion: reduce) { .loaf .glow { animation: none; } }
+  .loaf { grid-area: loaf; margin: 0 0 0 8px; align-self: end; }
+  .loaf img {
+    display: block; width: 100%; height: auto; aspect-ratio: 3 / 4;
+    object-fit: cover; object-position: 45% 72%;
+    border-radius: 14px; background: var(--dough);
+    box-shadow: 0 14px 32px -14px rgba(138, 75, 34, 0.55);
+  }
+  .photo { margin: 22px 0 0; }
+  .photo img {
+    display: block; width: 100%; height: auto; aspect-ratio: 3 / 2;
+    object-fit: cover; border-radius: 14px; background: var(--dough);
+  }
+  .photo img.crumb { object-position: 55% 62%; }
 
   /* 본문 칸 */
   section.block { padding: 40px 0; border-top: 1px solid var(--line); }
@@ -105,7 +113,6 @@
 
   /* 우리 이야기 */
   .story-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
-  .oven { width: 112px; flex: none; }
   .timeline { list-style: none; margin: 26px 0 0; padding: 0; position: relative; }
   .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--line), var(--glow)); }
   .timeline li { position: relative; padding: 0 0 22px 34px; }
@@ -116,7 +123,6 @@
 
   /* 메뉴 */
   .menu-head { display: flex; align-items: center; gap: 12px; }
-  .wheat { width: 26px; height: 64px; flex: none; }
   .menu { list-style: none; margin: 22px 0 0; padding: 0; }
   .menu li { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
   .menu li:last-child { border-bottom: 0; }
@@ -206,12 +212,12 @@
     .price span { font-size: 28px; }
     .half { font-size: 18px; }
     .loaf { align-self: center; margin: 0; }
+    .loaf img { aspect-ratio: 1 / 1; max-height: 600px; }
 
     .columns { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; border-top: 1px solid var(--line); }
     .columns section.block { border-top: 0; padding: 56px 0; }
     .columns .col > section.block + section.block { border-top: 1px solid var(--line); }
     .block h2 { font-size: 34px; }
-    .oven { width: 150px; }
   }
 </style>
 </head>
@@ -262,48 +268,9 @@
         <p class="pick-result" id="pick-result" aria-live="polite"></p>
       </div>
 
-      <figure class="loaf" aria-hidden="true">
-        <svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="ovenGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#E8862E" stop-opacity="0.6"/>
-              <stop offset="0.55" stop-color="#E8862E" stop-opacity="0.22"/>
-              <stop offset="1" stop-color="#E8862E" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="crustFill" cx="42%" cy="30%" r="78%">
-              <stop offset="0" stop-color="#C07A3C"/>
-              <stop offset="0.5" stop-color="#8A4B22"/>
-              <stop offset="1" stop-color="#5A2E13"/>
-            </radialGradient>
-            <linearGradient id="earFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#F3DDB8"/>
-              <stop offset="1" stop-color="#D9A46A"/>
-            </linearGradient>
-          </defs>
-          <ellipse class="glow" cx="150" cy="140" rx="160" ry="110" fill="url(#ovenGlow)"/>
-          <ellipse cx="150" cy="204" rx="122" ry="11" fill="#2B1D14" opacity="0.2"/>
-          <path d="M26 182 C 24 104, 82 58, 150 58 C 218 58, 276 104, 274 182 C 273 199, 236 204, 150 204 C 64 204, 27 199, 26 182 Z" fill="url(#crustFill)"/>
-          <path d="M40 178 C 44 120, 90 82, 150 78" fill="none" stroke="#C88A4E" stroke-width="2" opacity="0.5"/>
-          <g stroke-linecap="round" fill="none">
-            <path d="M70 128 C 102 102, 136 90, 176 88" stroke="#5A2E13" stroke-width="5"/>
-            <path d="M70 124 C 102 98, 136 86, 176 84" stroke="url(#earFill)" stroke-width="7"/>
-            <path d="M92 164 C 132 134, 176 120, 226 118" stroke="#5A2E13" stroke-width="5"/>
-            <path d="M92 160 C 132 130, 176 116, 226 114" stroke="url(#earFill)" stroke-width="7"/>
-            <path d="M150 192 C 182 172, 214 160, 252 156" stroke="#5A2E13" stroke-width="5"/>
-            <path d="M150 188 C 182 168, 214 156, 252 152" stroke="url(#earFill)" stroke-width="7"/>
-          </g>
-          <g fill="#FBF8F3">
-            <circle cx="118" cy="78" r="2.2" opacity="0.7"/>
-            <circle cx="134" cy="70" r="1.6" opacity="0.6"/>
-            <circle cx="160" cy="68" r="2.4" opacity="0.55"/>
-            <circle cx="190" cy="76" r="1.8" opacity="0.6"/>
-            <circle cx="104" cy="92" r="1.5" opacity="0.5"/>
-            <circle cx="206" cy="92" r="2" opacity="0.45"/>
-            <circle cx="146" cy="104" r="1.4" opacity="0.5"/>
-            <circle cx="176" cy="100" r="1.6" opacity="0.4"/>
-            <circle cx="88" cy="108" r="1.8" opacity="0.4"/>
-          </g>
-        </svg>
+      <figure class="loaf">
+        <img src="images/bread.jpg" width="4000" height="6000" fetchpriority="high" decoding="async"
+             alt="나뭇잎 모양 칼집이 난 둥근 빵 두 덩이가 나무 도마 위에 놓여 있는 사진">
       </figure>
     </div>
   </section>
@@ -316,25 +283,11 @@
             <h2 id="story-title">새벽 4시에 굽기 시작해요</h2>
             <p class="block-intro">하루 전부터 반죽을 준비해요.</p>
           </div>
-          <svg class="oven" viewBox="0 0 200 170" aria-hidden="true">
-            <defs>
-              <radialGradient id="fire" cx="50%" cy="78%" r="70%">
-                <stop offset="0" stop-color="#FFC27A"/>
-                <stop offset="0.45" stop-color="#E8862E"/>
-                <stop offset="1" stop-color="#2B1D14"/>
-              </radialGradient>
-            </defs>
-            <path d="M14 160 V 92 C 14 40, 56 10, 100 10 C 144 10, 186 40, 186 92 V 160 Z" fill="#8A4B22"/>
-            <g stroke="#FBF8F3" stroke-opacity="0.28" stroke-width="2" fill="none">
-              <path d="M20 128 H180 M18 96 H182 M30 64 H170 M58 36 H142"/>
-              <path d="M60 128 V160 M120 128 V160 M40 96 V128 M150 96 V128 M80 64 V96 M130 64 V96"/>
-            </g>
-            <path d="M50 160 V 112 C 50 84, 72 66, 100 66 C 128 66, 150 84, 150 112 V 160 Z" fill="url(#fire)"/>
-            <ellipse cx="82" cy="150" rx="18" ry="9" fill="#5A2E13"/>
-            <ellipse cx="120" cy="150" rx="18" ry="9" fill="#5A2E13"/>
-            <rect x="6" y="158" width="188" height="8" rx="2" fill="#2B1D14"/>
-          </svg>
         </div>
+        <figure class="photo">
+          <img src="images/oven.jpg" width="7008" height="4672" loading="lazy" decoding="async"
+               alt="오븐 안 선반에서 칼집 낸 작은 빵 여러 개가 노릇하게 구워지고 있는 사진">
+        </figure>
         <ol class="timeline">
           <li><span class="when">전날 저녁</span>반죽해요.</li>
           <li><span class="when">12시간</span>천천히 숙성해요.</li>
@@ -345,21 +298,12 @@
 
       <section class="block" id="menu" aria-labelledby="menu-title">
         <div class="menu-head">
-          <svg class="wheat" viewBox="0 0 40 100" aria-hidden="true">
-            <path d="M20 100 V 30" stroke="#8A4B22" stroke-width="2.5" stroke-linecap="round"/>
-            <g fill="#8A4B22">
-              <ellipse cx="20" cy="18" rx="4.5" ry="9"/>
-              <ellipse cx="13" cy="32" rx="4.5" ry="8.5" transform="rotate(-28 13 32)"/>
-              <ellipse cx="27" cy="32" rx="4.5" ry="8.5" transform="rotate(28 27 32)"/>
-              <ellipse cx="13" cy="47" rx="4.5" ry="8.5" transform="rotate(-28 13 47)"/>
-              <ellipse cx="27" cy="47" rx="4.5" ry="8.5" transform="rotate(28 27 47)"/>
-              <ellipse cx="13" cy="62" rx="4.2" ry="8" transform="rotate(-28 13 62)"/>
-              <ellipse cx="27" cy="62" rx="4.2" ry="8" transform="rotate(28 27 62)"/>
-            </g>
-            <path d="M20 9 V 0 M11 25 L 4 12 M29 25 L 36 12" stroke="#8A4B22" stroke-width="1.2" stroke-linecap="round"/>
-          </svg>
           <h2 id="menu-title">메뉴</h2>
         </div>
+        <figure class="photo">
+          <img src="images/crumb.jpg" width="2716" height="3621" loading="lazy" decoding="async" class="crumb"
+               alt="썰어 놓은 빵 단면에 크고 작은 기공이 보이는 속살 사진">
+        </figure>
         <ul class="menu">
           <li class="signature">
             <div class="row"><span class="name">통밀 깜빠뉴<span class="tag">대표 빵</span></span><span class="fill"></span><span class="cost">7,500원</span></div>
