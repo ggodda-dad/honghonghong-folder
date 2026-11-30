@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>밀담 망원동 빵집</title>
+<meta name="description" content="서울 망원동 골목에 있는 4평짜리 빵집 밀담. 화~금 07:30~15:00, 토 08:00~15:00, 일·월 쉼.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --flour: #FBF8F3;
+    --ink: #2B1D14;
+    --crust: #8A4B22;
+    --glow: #E8862E;
+    --muted: #6B5243;
+    --line: #E6D8C5;
+    --dough: #F3E9DB;
+    --serif: "Noto Serif KR", serif;
+    --sans: "Noto Sans KR", sans-serif;
+    --gutter: 20px;
+    --bar: 76px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--flour);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.7;
+    padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom));
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.3; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* 머리글 */
+  .site-header { border-bottom: 1px solid var(--line); background: var(--flour); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 24px; }
+  .brand { font-family: var(--serif); font-weight: 900; font-size: 24px; text-decoration: none; letter-spacing: 0.02em; }
+  .brand-place { font-size: 16px; color: var(--muted); }
+  .top-nav { display: none; }
+
+  /* 첫 화면 */
+  .hero { padding: 22px 0 36px; position: relative; overflow: hidden; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 44%;
+    grid-template-areas:
+      "status status"
+      "title  title"
+      "lede   lede"
+      "feature loaf";
+    column-gap: 8px;
+    align-items: end;
+  }
+  .status {
+    grid-area: status;
+    justify-self: start;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px 8px 12px;
+    border-radius: 999px;
+    background: var(--dough);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .status-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--muted); flex: none; }
+  .status.is-open .status-dot { background: var(--glow); box-shadow: 0 0 0 4px rgba(232, 134, 46, 0.25); }
+  .status strong { font-weight: 700; }
+  .status-sub { color: var(--muted); }
+  .hero h1 { grid-area: title; font-size: 60px; font-weight: 900; margin-top: 18px; line-height: 1.1; }
+  .lede { grid-area: lede; margin-top: 10px; color: var(--muted); max-width: 30em; }
+  .feature { grid-area: feature; margin-top: 22px; padding-bottom: 6px; }
+  .feature-label { font-size: 16px; font-weight: 500; color: var(--crust); }
+  .feature h2 { font-size: 26px; margin-top: 2px; }
+  .price { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.15; margin-top: 4px; }
+  .price span { font-size: 22px; margin-left: 2px; }
+  .half { font-size: 16px; color: var(--muted); margin-top: 4px; }
+  .loaf { grid-area: loaf; margin: 0 -10px 0 0; align-self: end; }
+  .loaf svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .loaf .glow { transform-origin: 150px 140px; animation: breathe 6s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: 0.85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+  @media (prefers-reduced-motion: reduce) { .loaf .glow { animation: none; } }
+
+  /* 본문 칸 */
+  section.block { padding: 40px 0; border-top: 1px solid var(--line); }
+  .block h2 { font-size: 28px; }
+  .block-intro { margin-top: 10px; color: var(--muted); }
+
+  /* 우리 이야기 */
+  .story-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .oven { width: 112px; flex: none; }
+  .timeline { list-style: none; margin: 26px 0 0; padding: 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--line), var(--glow)); }
+  .timeline li { position: relative; padding: 0 0 22px 34px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: var(--flour); border: 2px solid var(--crust); }
+  .timeline li:last-child::before { background: var(--glow); border-color: var(--glow); }
+  .when { display: block; font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--crust); }
+
+  /* 메뉴 */
+  .menu-head { display: flex; align-items: center; gap: 12px; }
+  .wheat { width: 26px; height: 64px; flex: none; }
+  .menu { list-style: none; margin: 22px 0 0; padding: 0; }
+  .menu li { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .menu li:last-child { border-bottom: 0; }
+  .menu .name { font-weight: 500; }
+  .menu .fill { flex: 1; }
+  .menu .cost { font-family: var(--serif); font-weight: 700; font-size: 19px; white-space: nowrap; }
+  .menu .signature { display: block; flex-wrap: wrap; }
+  .menu .signature .row { display: flex; align-items: baseline; gap: 10px; }
+  .menu .tag { font-size: 16px; font-weight: 700; color: var(--flour); background: var(--crust); border-radius: 4px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+  .menu .sub { color: var(--muted); font-size: 16px; margin-top: 2px; }
+  .menu .sub .cost { font-size: 17px; color: var(--ink); }
+
+  /* 영업시간 */
+  .hours { width: 100%; border-collapse: collapse; margin-top: 20px; }
+  .hours th, .hours td { text-align: left; padding: 13px 12px; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .hours th { font-weight: 700; width: 7em; }
+  .hours tr.today { background: var(--dough); }
+  .hours tr.today th::after { content: "오늘"; font-size: 16px; font-weight: 700; color: var(--crust); margin-left: 8px; }
+  .hours .off { color: var(--muted); }
+  .note { margin-top: 14px; color: var(--muted); font-size: 16px; }
+
+  /* 오시는 길 */
+  .route { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 18px; background: var(--dough); border-radius: 14px; }
+  .route-end { font-weight: 700; white-space: nowrap; }
+  .route-line { flex: 1; display: flex; flex-direction: column; align-items: center; color: var(--crust); font-size: 16px; font-weight: 500; }
+  .route-line::after { content: ""; display: block; width: 100%; border-top: 2px dashed var(--crust); margin-top: 4px; }
+  .facts { margin: 20px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin: 0; }
+  .facts a { text-decoration-color: var(--glow); text-underline-offset: 3px; }
+
+  .site-footer { border-top: 1px solid var(--line); padding: 28px 0 32px; color: var(--muted); font-size: 16px; }
+
+  /* 버튼 */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; min-width: 44px; padding: 0 20px;
+    border-radius: 12px; font-weight: 700; font-size: 17px; text-decoration: none;
+    border: 2px solid var(--crust);
+  }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-call { background: var(--crust); color: var(--flour); }
+  .btn-way { background: var(--flour); color: var(--crust); }
+  .btn:hover { filter: brightness(1.06); }
+  .action-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    background: rgba(251, 248, 243, 0.96);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+
+  /* 넓은 화면 */
+  @media (min-width: 1000px) {
+    :root { --gutter: 40px; }
+    body { padding-bottom: 0; font-size: 18px; }
+    .action-bar { display: none; }
+    .site-header { position: sticky; top: 0; z-index: 10; background: rgba(251, 248, 243, 0.96); backdrop-filter: blur(6px); }
+    .site-header .wrap { min-height: 76px; }
+    .brand { font-size: 28px; }
+    .brand-place { display: none; }
+    .top-nav { display: flex; align-items: center; gap: 28px; }
+    .top-nav .links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+    .top-nav .links a { text-decoration: none; font-weight: 500; padding: 10px 2px; display: inline-block; min-height: 44px; }
+    .top-nav .links a:hover { color: var(--crust); }
+    .top-nav .actions { display: flex; gap: 10px; }
+    .top-nav .btn { min-height: 46px; padding: 0 18px; font-size: 16px; }
+
+    .hero { padding: 64px 0 72px; }
+    .hero-grid {
+      grid-template-columns: 1fr 1.05fr;
+      grid-template-areas:
+        "status  loaf"
+        "title   loaf"
+        "lede    loaf"
+        "feature loaf";
+      grid-template-rows: auto auto auto 1fr;
+      column-gap: 56px;
+      align-items: start;
+    }
+    .hero h1 { font-size: 104px; margin-top: 28px; }
+    .lede { font-size: 19px; margin-top: 16px; }
+    .feature { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .feature h2 { font-size: 32px; }
+    .price { font-size: 56px; }
+    .price span { font-size: 28px; }
+    .half { font-size: 18px; }
+    .loaf { align-self: center; margin: 0; }
+
+    .columns { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; border-top: 1px solid var(--line); }
+    .columns section.block { border-top: 0; padding: 56px 0; }
+    .columns .col > section.block + section.block { border-top: 1px solid var(--line); }
+    .block h2 { font-size: 34px; }
+    .oven { width: 150px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">밀담</a>
+    <span class="brand-place">망원동 골목 빵집</span>
+    <nav class="top-nav" aria-label="주 메뉴">
+      <ul class="links">
+        <li><a href="#story">우리 이야기</a></li>
+        <li><a href="#menu">메뉴</a></li>
+        <li><a href="#hours">영업시간</a></li>
+        <li><a href="#location">오시는 길</a></li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-call" href="tel:02-000-0000">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          전화하기
+        </a>
+        <a class="btn btn-way" href="#location">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          길찾기
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <p class="status" id="status" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong id="status-main">영업시간</strong> <span class="status-sub" id="status-sub">화~금 07:30~15:00, 토 08:00~15:00</span></span>
+      </p>
+
+      <h1 id="hero-title">밀담</h1>
+      <p class="lede">서울 망원동 골목에 있는 4평짜리 빵집이에요. 사장님 혼자 운영해요.</p>
+
+      <div class="feature">
+        <p class="feature-label">대표 빵</p>
+        <h2>통밀 깜빠뉴</h2>
+        <p class="price">7,500<span>원</span></p>
+        <p class="half">반 덩이 4,000원</p>
+      </div>
+
+      <figure class="loaf" aria-hidden="true">
+        <svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="ovenGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#E8862E" stop-opacity="0.6"/>
+              <stop offset="0.55" stop-color="#E8862E" stop-opacity="0.22"/>
+              <stop offset="1" stop-color="#E8862E" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="crustFill" cx="42%" cy="30%" r="78%">
+              <stop offset="0" stop-color="#C07A3C"/>
+              <stop offset="0.5" stop-color="#8A4B22"/>
+              <stop offset="1" stop-color="#5A2E13"/>
+            </radialGradient>
+            <linearGradient id="earFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F3DDB8"/>
+              <stop offset="1" stop-color="#D9A46A"/>
+            </linearGradient>
+          </defs>
+          <ellipse class="glow" cx="150" cy="140" rx="160" ry="110" fill="url(#ovenGlow)"/>
+          <ellipse cx="150" cy="204" rx="122" ry="11" fill="#2B1D14" opacity="0.2"/>
+          <path d="M26 182 C 24 104, 82 58, 150 58 C 218 58, 276 104, 274 182 C 273 199, 236 204, 150 204 C 64 204, 27 199, 26 182 Z" fill="url(#crustFill)"/>
+          <path d="M40 178 C 44 120, 90 82, 150 78" fill="none" stroke="#C88A4E" stroke-width="2" opacity="0.5"/>
+          <g stroke-linecap="round" fill="none">
+            <path d="M70 128 C 102 102, 136 90, 176 88" stroke="#5A2E13" stroke-width="5"/>
+            <path d="M70 124 C 102 98, 136 86, 176 84" stroke="url(#earFill)" stroke-width="7"/>
+            <path d="M92 164 C 132 134, 176 120, 226 118" stroke="#5A2E13" stroke-width="5"/>
+            <path d="M92 160 C 132 130, 176 116, 226 114" stroke="url(#earFill)" stroke-width="7"/>
+            <path d="M150 192 C 182 172, 214 160, 252 156" stroke="#5A2E13" stroke-width="5"/>
+            <path d="M150 188 C 182 168, 214 156, 252 152" stroke="url(#earFill)" stroke-width="7"/>
+          </g>
+          <g fill="#FBF8F3">
+            <circle cx="118" cy="78" r="2.2" opacity="0.7"/>
+            <circle cx="134" cy="70" r="1.6" opacity="0.6"/>
+            <circle cx="160" cy="68" r="2.4" opacity="0.55"/>
+            <circle cx="190" cy="76" r="1.8" opacity="0.6"/>
+            <circle cx="104" cy="92" r="1.5" opacity="0.5"/>
+            <circle cx="206" cy="92" r="2" opacity="0.45"/>
+            <circle cx="146" cy="104" r="1.4" opacity="0.5"/>
+            <circle cx="176" cy="100" r="1.6" opacity="0.4"/>
+            <circle cx="88" cy="108" r="1.8" opacity="0.4"/>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap columns">
+    <div class="col">
+      <section class="block" id="story" aria-labelledby="story-title">
+        <div class="story-head">
+          <div>
+            <h2 id="story-title">새벽 4시에 굽기 시작해요</h2>
+            <p class="block-intro">하루 전부터 반죽을 준비해요.</p>
+          </div>
+          <svg class="oven" viewBox="0 0 200 170" aria-hidden="true">
+            <defs>
+              <radialGradient id="fire" cx="50%" cy="78%" r="70%">
+                <stop offset="0" stop-color="#FFC27A"/>
+                <stop offset="0.45" stop-color="#E8862E"/>
+                <stop offset="1" stop-color="#2B1D14"/>
+              </radialGradient>
+            </defs>
+            <path d="M14 160 V 92 C 14 40, 56 10, 100 10 C 144 10, 186 40, 186 92 V 160 Z" fill="#8A4B22"/>
+            <g stroke="#FBF8F3" stroke-opacity="0.28" stroke-width="2" fill="none">
+              <path d="M20 128 H180 M18 96 H182 M30 64 H170 M58 36 H142"/>
+              <path d="M60 128 V160 M120 128 V160 M40 96 V128 M150 96 V128 M80 64 V96 M130 64 V96"/>
+            </g>
+            <path d="M50 160 V 112 C 50 84, 72 66, 100 66 C 128 66, 150 84, 150 112 V 160 Z" fill="url(#fire)"/>
+            <ellipse cx="82" cy="150" rx="18" ry="9" fill="#5A2E13"/>
+            <ellipse cx="120" cy="150" rx="18" ry="9" fill="#5A2E13"/>
+            <rect x="6" y="158" width="188" height="8" rx="2" fill="#2B1D14"/>
+          </svg>
+        </div>
+        <ol class="timeline">
+          <li><span class="when">전날 저녁</span>반죽해요.</li>
+          <li><span class="when">12시간</span>천천히 숙성해요.</li>
+          <li><span class="when">새벽 4시</span>사장님이 나와 굽기 시작해요.</li>
+          <li><span class="when">아침 7시 30분</span>첫 빵이 나와요.</li>
+        </ol>
+      </section>
+
+      <section class="block" id="menu" aria-labelledby="menu-title">
+        <div class="menu-head">
+          <svg class="wheat" viewBox="0 0 40 100" aria-hidden="true">
+            <path d="M20 100 V 30" stroke="#8A4B22" stroke-width="2.5" stroke-linecap="round"/>
+            <g fill="#8A4B22">
+              <ellipse cx="20" cy="18" rx="4.5" ry="9"/>
+              <ellipse cx="13" cy="32" rx="4.5" ry="8.5" transform="rotate(-28 13 32)"/>
+              <ellipse cx="27" cy="32" rx="4.5" ry="8.5" transform="rotate(28 27 32)"/>
+              <ellipse cx="13" cy="47" rx="4.5" ry="8.5" transform="rotate(-28 13 47)"/>
+              <ellipse cx="27" cy="47" rx="4.5" ry="8.5" transform="rotate(28 27 47)"/>
+              <ellipse cx="13" cy="62" rx="4.2" ry="8" transform="rotate(-28 13 62)"/>
+              <ellipse cx="27" cy="62" rx="4.2" ry="8" transform="rotate(28 27 62)"/>
+            </g>
+            <path d="M20 9 V 0 M11 25 L 4 12 M29 25 L 36 12" stroke="#8A4B22" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <h2 id="menu-title">메뉴</h2>
+        </div>
+        <ul class="menu">
+          <li class="signature">
+            <div class="row"><span class="name">통밀 깜빠뉴<span class="tag">대표 빵</span></span><span class="fill"></span><span class="cost">7,500원</span></div>
+            <div class="row sub"><span>반 덩이</span><span class="fill"></span><span class="cost">4,000원</span></div>
+          </li>
+          <li><span class="name">호밀 무화과 빵</span><span class="fill"></span><span class="cost">6,500원</span></li>
+          <li><span class="name">우유 식빵</span><span class="fill"></span><span class="cost">6,000원</span></li>
+          <li><span class="name">올리브 치아바타</span><span class="fill"></span><span class="cost">4,500원</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="block" id="hours" aria-labelledby="hours-title">
+        <h2 id="hours-title">영업시간</h2>
+        <table class="hours">
+          <tbody>
+            <tr data-days="2,3,4,5"><th scope="row">화~금</th><td>07:30~15:00</td></tr>
+            <tr data-days="6"><th scope="row">토</th><td>08:00~15:00</td></tr>
+            <tr data-days="0,1"><th scope="row">일·월</th><td class="off">쉬어요</td></tr>
+          </tbody>
+        </table>
+        <p class="note">빵이 다 팔리면 일찍 닫아요.</p>
+      </section>
+
+      <section class="block" id="location" aria-labelledby="location-title">
+        <h2 id="location-title">오시는 길</h2>
+        <div class="route" aria-label="6호선 망원역 2번 출구에서 걸어서 6분">
+          <span class="route-end">망원역 2번 출구</span>
+          <span class="route-line" aria-hidden="true">걸어서 6분</span>
+          <span class="route-end">밀담</span>
+        </div>
+        <dl class="facts">
+          <dt>지하철</dt><dd>6호선 망원역 2번 출구에서 걸어서 6분</dd>
+          <dt>주소</dt><dd>서울 마포구 망원동</dd>
+          <dt>전화</dt><dd><a href="tel:02-000-0000">02-000-0000</a></dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">밀담, 서울 마포구 망원동</div>
+</footer>
+
+<nav class="action-bar" aria-label="빠른 연결">
+  <a class="btn btn-call" href="tel:02-000-0000">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    전화하기
+  </a>
+  <a class="btn btn-way" href="#location">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    길찾기
+  </a>
+</nav>
+
+<script>
+  (function () {
+    // 요일: 0=일 ... 6=토, 값은 [여는 분, 닫는 분]
+    var HOURS = { 2: [450, 900], 3: [450, 900], 4: [450, 900], 5: [450, 900], 6: [480, 900] };
+    var DAY = ["일", "월", "화", "수", "목", "금", "토"];
+    var WEEK = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+    function fmt(min) {
+      var h = Math.floor(min / 60), m = min % 60;
+      return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+    }
+
+    function seoulNow() {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      return { day: WEEK[o.weekday], min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+    }
+
+    function nextOpen(day) {
+      for (var k = 1; k <= 7; k++) {
+        var d = (day + k) % 7;
+        if (HOURS[d]) return (k === 1 ? "내일" : DAY[d] + "요일") + " " + fmt(HOURS[d][0]) + "에 문을 열어요.";
+      }
+      return "";
+    }
+
+    function update() {
+      var now = seoulNow(), h = HOURS[now.day];
+      var box = document.getElementById("status");
+      var main = document.getElementById("status-main");
+      var sub = document.getElementById("status-sub");
+      var open = false;
+
+      if (h && now.min >= h[0] && now.min < h[1]) {
+        open = true;
+        main.textContent = "지금 영업 중";
+        sub.textContent = "오늘 " + fmt(h[1]) + "까지, 빵이 다 팔리면 일찍 닫아요.";
+      } else if (h && now.min < h[0]) {
+        main.textContent = "영업 전";
+        sub.textContent = "오늘 " + fmt(h[0]) + "에 문을 열어요.";
+      } else if (h) {
+        main.textContent = "오늘 영업 끝";
+        sub.textContent = nextOpen(now.day);
+      } else {
+        main.textContent = "오늘은 쉬는 날";
+        sub.textContent = nextOpen(now.day);
+      }
+      box.classList.toggle("is-open", open);
+
+      document.querySelectorAll(".hours tr").forEach(function (tr) {
+        var days = tr.getAttribute("data-days").split(",").map(Number);
+        tr.classList.toggle("today", days.indexOf(now.day) !== -1);
+      });
+    }
+
+    update();
+    setInterval(update, 60000);
+  })();
+</script>
+</body>
+</html>
